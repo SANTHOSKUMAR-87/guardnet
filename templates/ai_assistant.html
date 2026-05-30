@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}AI Assistant - GuardNet{% endblock %}
+{% block content %}
+<section class="assistant-layout">
+    <div class="glass-card command-card assistant-intro">
+        <div class="terminal-bar">
+            <span></span><span></span><span></span>
+            <strong>ai-advisor.context</strong>
+        </div>
+        <p class="eyebrow"><i class="fa-solid fa-brain"></i> AI Security Chatbot</p>
+        <h1>Ask GuardNet</h1>
+        <p>Uses the latest scan as context when explaining vulnerabilities and fixes.</p>
+        {% if latest %}
+        <div class="context-chip"><i class="fa-solid fa-link"></i> Latest scan: {{ latest.target_url }} · {{ latest.score }}/100</div>
+        {% endif %}
+        <div class="assistant-capabilities">
+            <div><i class="fa-solid fa-triangle-exclamation"></i><span>Risk triage</span></div>
+            <div><i class="fa-solid fa-screwdriver-wrench"></i><span>Fix guidance</span></div>
+            <div><i class="fa-solid fa-graduation-cap"></i><span>Security concepts</span></div>
+        </div>
+    </div>
+    <div class="glass-card chat-card command-card">
+        <div id="chatLog" class="chat-log">
+            <div class="bot">Ask me about SQL injection, XSS, CSRF, headers, SSL/TLS, reports, or your latest scan score.</div>
+        </div>
+        <div class="prompt-chips">
+            <button type="button">Summarize this scan</button>
+            <button type="button">What should I fix first?</button>
+            <button type="button">Why is my score low?</button>
+            <button type="button">Give me a security checklist</button>
+        </div>
+        <form id="chatForm" class="chat-form">
+            <input class="form-control" id="chatInput" placeholder="How do I fix the highest risk issue?">
+            <button class="btn btn-info" type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </div>
+</section>
+{% endblock %}

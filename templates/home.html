@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}GuardNet - Scan Smarter. Stay Secure.{% endblock %}
+{% block content %}
+<section class="hero-grid hero-command">
+    <div class="hero-copy reveal">
+        <div class="eyebrow"><i class="fa-solid fa-satellite-dish"></i> AI-Powered Web Vulnerability Scanner</div>
+        <h1>GuardNet</h1>
+        <p class="tagline">Scan Smarter. Stay Secure.</p>
+        <p class="hero-text">Run security assessments, visualize risk, generate reports, and get clear remediation advice from one modern cybersecurity dashboard.</p>
+        <div class="hero-intel">
+            <span><i class="fa-solid fa-lock"></i> TLS Audit</span>
+            <span><i class="fa-solid fa-code"></i> Injection Review</span>
+            <span><i class="fa-solid fa-user-secret"></i> Recon Signals</span>
+        </div>
+        <div class="d-flex flex-wrap gap-3">
+            <a class="btn btn-info btn-lg" href="{{ url_for('main.scanner') }}"><i class="fa-solid fa-bolt"></i> Start Scan</a>
+            <a class="btn btn-outline-info btn-lg" href="{{ url_for('main.dashboard') }}"><i class="fa-solid fa-chart-line"></i> View Dashboard</a>
+        </div>
+    </div>
+    <div class="hero-panel command-card reveal delay-1">
+        <div class="terminal-bar">
+            <span></span><span></span><span></span>
+            <strong>guardnet://assessment-core</strong>
+        </div>
+        <div class="scan-orbit hologram">
+            <div class="shield-core"><i class="fa-solid fa-shield-halved"></i><small>ACTIVE</small></div>
+            <span style="--i:0">SQLi</span><span style="--i:1">XSS</span><span style="--i:2">CSRF</span><span style="--i:3">TLS</span>
+        </div>
+        <div class="hero-metrics">
+            <div><strong>10</strong><span>Checks</span></div>
+            <div><strong>100</strong><span>Score</span></div>
+            <div><strong>PDF</strong><span>Reports</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="intel-strip reveal">
+    <div><i class="fa-solid fa-wave-square"></i><span>Live risk scoring</span></div>
+    <div><i class="fa-solid fa-fire-flame-curved"></i><span>Severity heat mapping</span></div>
+    <div><i class="fa-solid fa-robot"></i><span>AI remediation playbooks</span></div>
+    <div><i class="fa-solid fa-file-arrow-down"></i><span>Executive PDF exports</span></div>
+</section>
+
+<section class="feature-grid">
+    {% for icon, title, text in [
+        ('fa-bug','Vulnerability Scanner','SQL injection, XSS, CSRF, headers, TLS, clickjacking, traversal, exposure, robots, and admin discovery.'),
+        ('fa-brain','AI Security Advisor','Plain-English risk summaries, remediation steps, and example secure fixes for detected issues.'),
+        ('fa-chart-pie','Risk Analytics','Score meters, severity ranking, attack simulation tables, pie charts, bars, and radar heat maps.'),
+        ('fa-file-shield','PDF Reporting','Download professional assessment reports with findings, severity, score, and recommendations.')
+    ] %}
+    <article class="glass-card reveal">
+        <i class="feature-icon fa-solid {{ icon }}"></i>
+        <h3>{{ title }}</h3>
+        <p>{{ text }}</p>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

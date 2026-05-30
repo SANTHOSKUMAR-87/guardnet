@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Reports - GuardNet{% endblock %}
+{% block content %}
+<section class="page-title">
+    <div><p class="eyebrow"><i class="fa-solid fa-file-contract"></i> Evidence Center</p><h1>Security Reports</h1></div>
+</section>
+<section class="workspace-grid">
+    <div class="glass-card">
+        <h2 class="compact-title">Generate Report</h2>
+        <div class="report-list">
+            {% for scan in scans %}
+            <div>
+                <span>{{ scan.target_url }} <small>{{ scan.score }}/100</small></span>
+                <a class="btn btn-sm btn-info" href="{{ url_for('main.generate_report', scan_id=scan.id) }}"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate</a>
+            </div>
+            {% else %}
+            <p>No scans available. Run a scan first.</p>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="glass-card">
+        <h2 class="compact-title">Download Reports</h2>
+        <div class="report-list">
+            {% for report in reports %}
+            <div>
+                <span>{{ report.filename }} <small>{{ report.created_at.strftime('%Y-%m-%d %H:%M') }}</small></span>
+                <a class="btn btn-sm btn-outline-info" href="{{ url_for('main.download_report', filename=report.filename) }}"><i class="fa-solid fa-download"></i></a>
+            </div>
+            {% else %}
+            <p>No PDF reports generated yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Admin - GuardNet{% endblock %}
+{% block content %}
+<section class="page-title">
+    <div><p class="eyebrow"><i class="fa-solid fa-user-shield"></i> Admin Panel</p><h1>Operations Console</h1></div>
+</section>
+<section class="stat-grid">
+    <div class="stat-card"><i class="fa-solid fa-users"></i><span>Users</span><strong>{{ users|length }}</strong></div>
+    <div class="stat-card"><i class="fa-solid fa-radar"></i><span>Scans</span><strong>{{ scans|length }}</strong></div>
+    <div class="stat-card"><i class="fa-solid fa-file-pdf"></i><span>Reports</span><strong>{{ reports|length }}</strong></div>
+    <div class="stat-card"><i class="fa-solid fa-gauge"></i><span>Average Score</span><strong>{{ average }}</strong></div>
+</section>
+<section class="content-grid">
+    <div class="glass-card">
+        <h2 class="compact-title">Manage Users</h2>
+        <table class="table guard-table"><thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead><tbody>
+            {% for user in users %}<tr><td>{{ user.name }}</td><td>{{ user.email }}</td><td>{{ user.role }}</td></tr>{% endfor %}
+        </tbody></table>
+    </div>
+    <div class="glass-card">
+        <h2 class="compact-title">Manage Scans</h2>
+        <table class="table guard-table"><thead><tr><th>Target</th><th>Score</th><th>Report</th></tr></thead><tbody>
+            {% for scan in scans %}<tr><td>{{ scan.target_url }}</td><td>{{ scan.score }}</td><td><a href="{{ url_for('main.generate_report', scan_id=scan.id) }}">Generate</a></td></tr>{% endfor %}
+        </tbody></table>
+    </div>
+</section>
+{% endblock %}

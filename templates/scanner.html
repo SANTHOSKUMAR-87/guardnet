@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}Scanner - GuardNet{% endblock %}
+{% block content %}
+<section class="page-title scanner-title">
+    <div>
+        <p class="eyebrow"><i class="fa-solid fa-crosshairs"></i> Target Acquisition</p>
+        <h1>Scanner Console</h1>
+    </div>
+    <div class="risk-ledger">
+        <span><i class="fa-solid fa-circle text-success"></i> Passive first</span>
+        <span><i class="fa-solid fa-circle text-warning"></i> Safe payload log</span>
+    </div>
+</section>
+
+<section class="workspace-grid scanner-workspace">
+    <div class="glass-card scan-console command-card">
+        <div class="terminal-bar">
+            <span></span><span></span><span></span>
+            <strong>scan-session.new</strong>
+        </div>
+        <div class="section-heading">
+            <span><i class="fa-solid fa-crosshairs"></i></span>
+            <div>
+                <h2>Website Vulnerability Scanner</h2>
+                <p>Enter a target URL and GuardNet will perform safe assessment checks.</p>
+            </div>
+        </div>
+        <form method="post" id="scanForm" class="scan-form">
+            <label for="target_url" class="form-label">Target website URL</label>
+            <div class="input-group input-group-lg">
+                <span class="input-group-text"><i class="fa-solid fa-globe"></i></span>
+                <input class="form-control" type="url" id="target_url" name="target_url" placeholder="https://example.com" required>
+                <button class="btn btn-info" type="submit"><i class="fa-solid fa-radar"></i> Scan</button>
+            </div>
+        </form>
+        <div id="scanProgress" class="scan-progress d-none">
+            <div class="d-flex justify-content-between mb-2">
+                <span id="progressLabel">Initializing scanner...</span>
+                <strong id="progressPercent">0%</strong>
+            </div>
+            <div class="progress">
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-info" style="width:0%"></div>
+            </div>
+        </div>
+        <div class="scanner-presets">
+            <button type="button" data-url="http://testphp.vulnweb.com/">testphp.vulnweb.com</button>
+            <button type="button" data-url="https://demo.testfire.net/">demo.testfire.net</button>
+            <button type="button" data-url="https://demo.owasp-juice.shop/">OWASP Juice Shop</button>
+        </div>
+    </div>
+    <div class="glass-card telemetry-card">
+        <h3 class="compact-title">Live Check Status</h3>
+        <div class="check-list" id="liveChecks">
+            {% for item in ['SQL Injection','XSS','CSRF','Security Headers','SSL/TLS','Clickjacking','Traversal','Sensitive Info','Robots.txt','Admin Pages'] %}
+            <div><i class="fa-regular fa-circle"></i><span>{{ item }}</span><b>Queued</b></div>
+            {% endfor %}
+        </div>
+        <div class="signal-stack">
+            <div><span>Header Coverage</span><strong>Analyzed</strong></div>
+            <div><span>Attack Payloads</span><strong>Logged</strong></div>
+            <div><span>Advisor Context</span><strong>Ready</strong></div>
+        </div>
+    </div>
+</section>
+
+<section class="glass-card command-card attack-lab mt-4">
+    <div class="terminal-bar">
+        <span></span><span></span><span></span>
+        <strong>focused-attack.simulation</strong>
+    </div>
+    <div class="section-heading">
+        <span><i class="fa-solid fa-bullseye"></i></span>
+        <div>
+            <h2>Focused Attack Simulation</h2>
+            <p>Choose one specific safe test to run against a permitted target or demo lab.</p>
+        </div>
+    </div>
+    <form id="attackForm" class="attack-form">
+        <div class="row g-3">
+            <div class="col-lg-6">
+                <label for="attack_target_url" class="form-label">Target website URL</label>
+                <input class="form-control form-control-lg" type="url" id="attack_target_url" placeholder="https://example.com" required>
+            </div>
+            <div class="col-lg-4">
+                <label for="attack_type" class="form-label">Specific test</label>
+                <select class="form-select form-select-lg" id="attack_type" required>
+                    <option value="sql_injection">SQL Injection</option>
+                    <option value="xss">Cross-Site Scripting (XSS)</option>
+                    <option value="csrf">CSRF</option>
+                    <option value="headers">Security Headers</option>
+                    <option value="tls">SSL/TLS</option>
+                    <option value="clickjacking">Clickjacking</option>
+                    <option value="traversal">Directory Traversal</option>
+                    <option value="sensitive_info">Sensitive Information Exposure</option>
+                    <option value="robots">Robots.txt Analysis</option>
+                    <option value="admin">Admin Page Detection</option>
+                    <option value="cors">CORS Misconfiguration</option>
+                    <option value="cookie_security">Cookie Security Flags</option>
+                    <option value="server_banner">Server Banner Exposure</option>
+                    <option value="csp_strength">CSP Strength Review</option>
+                    <option value="mixed_content">Mixed Content Check</option>
+                    <option value="open_redirect">Open Redirect Indicator</option>
+                    <option value="backup_files">Backup File Exposure</option>
+                    <option value="sitemap">Sitemap Exposure</option>
+                    <option value="email_exposure">Email Exposure</option>
+                    <option value="dependency_exposure">Client Dependency Exposure</option>
+                </select>
+            </div>
+            <div class="col-lg-2 d-grid align-items-end">
+                <button class="btn btn-info btn-lg" type="submit"><i class="fa-solid fa-play"></i> Run</button>
+            </div>
+        </div>
+    </form>
+    <div id="attackResult" class="attack-result d-none">
+        <div class="attack-status">
+            <span id="attackStatusIcon"><i class="fa-solid fa-spinner fa-spin"></i></span>
+            <div>
+                <h3 id="attackTitle">Preparing simulation...</h3>
+                <p id="attackMeta">Waiting for response.</p>
+            </div>
+        </div>
+        <div class="attack-result-grid">
+            <div><span>Status</span><strong id="attackStatus">Running</strong></div>
+            <div><span>Severity</span><strong id="attackSeverity">-</strong></div>
+            <div><span>Method</span><strong id="attackMethod">-</strong></div>
+        </div>
+        <div class="attack-detail">
+            <h4>Payload / Evidence</h4>
+            <code id="attackPayload">-</code>
+        </div>
+        <div class="attack-detail">
+            <h4>Finding</h4>
+            <p id="attackFinding">-</p>
+        </div>
+        <div class="attack-detail">
+            <h4>Recommended Fix</h4>
+            <p id="attackFix">-</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

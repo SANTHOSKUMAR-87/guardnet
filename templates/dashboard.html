@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - GuardNet{% endblock %}
+{% block content %}
+<section class="page-title dashboard-hero">
+    <div><p class="eyebrow"><i class="fa-solid fa-chart-simple"></i> Visual Risk Dashboard</p><h1>Security Analytics</h1></div>
+    <a class="btn btn-info" href="{{ url_for('main.scanner') }}"><i class="fa-solid fa-plus"></i> New Scan</a>
+</section>
+<section class="stat-grid">
+    <div class="stat-card"><i class="fa-solid fa-radar"></i><span>Total Scans</span><strong>{{ total }}</strong></div>
+    <div class="stat-card"><i class="fa-solid fa-gauge-high"></i><span>Average Score</span><strong>{{ average }}</strong></div>
+    <div class="stat-card"><i class="fa-solid fa-triangle-exclamation"></i><span>Critical Findings</span><strong>{{ severity.Critical }}</strong></div>
+    <div class="stat-card"><i class="fa-solid fa-file-shield"></i><span>Recent Reports</span><strong>{{ scans|length }}</strong></div>
+</section>
+<section class="analytics-grid">
+    <div class="glass-card"><canvas id="severityPie" data-values='{{ severity|tojson }}'></canvas></div>
+    <div class="glass-card wide"><canvas id="scoreBar" data-values='{{ scans|map(attribute="score")|list|tojson }}' data-labels='{{ scans|map(attribute="target_url")|list|tojson }}'></canvas></div>
+</section>
+<section class="glass-card mt-4">
+    <h2 class="compact-title">Recent Scans</h2>
+    <div class="table-responsive">
+        <table class="table guard-table">
+            <thead><tr><th>Target</th><th>Score</th><th>Status</th><th>Date</th><th></th></tr></thead>
+            <tbody>
+                {% for scan in scans %}
+                <tr>
+                    <td>{{ scan.target_url }}</td><td>{{ scan.score }}/100</td><td>{{ scan.status }}</td><td>{{ scan.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td><a class="btn btn-sm btn-outline-info" href="{{ url_for('main.results', scan_id=scan.id) }}">Open</a></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5">No scans yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

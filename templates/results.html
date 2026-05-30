@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Results - GuardNet{% endblock %}
+{% block content %}
+<section class="result-header result-hero">
+    <div>
+        <p class="eyebrow"><i class="fa-solid fa-fingerprint"></i> Assessment Result</p>
+        <h1>{{ scan.target_url }}</h1>
+        <p>Scanned {{ results.scanned_at }}</p>
+        <div class="result-chips">
+            <span><i class="fa-solid fa-gauge-high"></i> Score {{ scan.score }}/100</span>
+            <span><i class="fa-solid fa-shield-virus"></i> {{ scan.status }}</span>
+            <span><i class="fa-solid fa-layer-group"></i> {{ results.checks|length }} checks</span>
+        </div>
+    </div>
+    <a class="btn btn-info" href="{{ url_for('main.generate_report', scan_id=scan.id) }}"><i class="fa-solid fa-file-pdf"></i> Generate PDF</a>
+</section>
+
+<section class="analytics-grid result-analytics">
+    <div class="glass-card score-card command-card">
+        <div class="score-ring" style="--score: {{ scan.score }};"><span>{{ scan.score }}</span></div>
+        <h3>{{ scan.status }}</h3>
+        <p>Security Score out of 100</p>
+        <div class="score-scale">
+            <span>Critical</span><span>Moderate</span><span>Good</span><span>Excellent</span>
+        </div>
+    </div>
+    <div class="glass-card chart-card">
+        <h3 class="compact-title">Severity Distribution</h3>
+        <canvas id="severityPie" data-values='{{ results.severity_counts|tojson }}'></canvas>
+    </div>
+    <div class="glass-card chart-card">
+        <h3 class="compact-title">Vulnerability Heat Map</h3>
+        <canvas id="categoryRadar" data-values='{{ results.category_scores|tojson }}'></canvas>
+    </div>
+</section>
+
+<section class="content-grid">
+    <div class="glass-card">
+        <h2 class="compact-title">Vulnerability Severity Ranking</h2>
+        <div class="finding-list">
+            {% for check in results.checks %}
+            <article class="finding severity-{{ check.severity|lower }}">
+                <i class="fa-solid {% if check.status == 'Protected' %}fa-circle-check{% elif check.status == 'Review' %}fa-eye{% else %}fa-triangle-exclamation{% endif %}"></i>
+                <div>
+                    <h4>{{ check.name }}</h4>
+                    <p>{{ check.detail }}</p>
+                </div>
+                <span>{{ check.severity }}</span>
+                <strong>{{ check.status }}</strong>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="glass-card">
+        <h2 class="compact-title">AI Security Advisor</h2>
+        <div class="advisor-list">
+            {% for item in advice %}
+            <article class="advisor-item">
+                <span class="severity-pill {{ item.severity|lower }}">{{ item.severity }}</span>
+                <h4>{{ item.title }}</h4>
+                <p><strong>Risk:</strong> {{ item.risk }}</p>
+                <p><strong>Fix:</strong> {{ item.remediation }}</p>
+                <code>{{ item.example }}</code>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="glass-card mt-4 command-card">
+    <h2 class="compact-title">Attack Simulation Dashboard</h2>
+    <div class="table-responsive">
+        <table class="table guard-table align-middle">
+            <thead><tr><th>Test</th><th>Payload</th><th>Result</th><th>Severity</th></tr></thead>
+            <tbody>
+            {% for row in results.payloads %}
+                <tr><td>{{ row.test }}</td><td><code>{{ row.payload }}</code></td><td>{{ row.result }}</td><td>{{ row.severity }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

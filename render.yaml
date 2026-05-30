@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: guardnet
+    env: python
+    rootDir: GuardNet
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app
+    envVars:
+      - key: GUARDNET_SECRET_KEY
+        generateValue: true
+      - key: GUARDNET_DATABASE_PATH
+        value: /tmp/guardnet.db
+      - key: GUARDNET_REPORT_FOLDER
+        value: /tmp/guardnet-reports
+      - key: FLASK_DEBUG
+        value: "0"
